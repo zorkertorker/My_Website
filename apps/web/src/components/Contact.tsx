@@ -40,22 +40,12 @@ export default function Contact() {
       </div>
 
 
-      {/* Keep the shared frame free of a stacking context so the blur sits between the two images. */}
-      <div className="pointer-events-none absolute -right-16 sm:right-0 -bottom-[50px] sm:bottom-auto sm:top-16 md:top-12 aspect-[606/536] max-w-full h-[600px] sm:h-[400px] md:h-[500px] lg:h-[600px]">
-        <img
-          src="/images/contact-helicopter.gif"
-          alt=""
-          className="absolute inset-0 z-10 w-full h-full"
-        />
-        <img
-          src="/images/contact-mixer.jpg"
-          alt="Behringer X Air digital mixer"
-          width={225}
-          height={225}
-          loading="lazy"
-          className="absolute z-40 left-[54%] top-[65%] sm:top-[55%] -translate-x-1/2 -translate-y-1/2 w-28 sm:w-32 md:w-40 lg:w-48"
-        />
-      </div>
+      {/* ── HELICOPTER DECORATION ── */}
+      <img
+        src="/images/contact-helicopter.gif"
+        alt=""
+        className="absolute -right-16 sm:right-0 -bottom-[50px] sm:bottom-auto sm:top-16 md:top-12 z-10 h-[600px] sm:h-[400px] md:h-[500px] lg:h-[600px] pointer-events-none"
+      />
 
 
       {/* ── BLUR LAYER ── */}
@@ -111,7 +101,7 @@ export default function Contact() {
 
 
         {/* ── FOOTER ── */}
-        <footer className="mt-44 sm:mt-16 text-center text-slate-300 text-[8px] font-mono tracking-wider">
+        <footer className="mt-16 text-center text-slate-300 text-[8px] font-mono tracking-wider">
 
           <p className="inline-block px-2 py-1 bg-slate-900/15 backdrop-blur-sm rounded">
             © 2026 ALEXEI BAGMUT / ALL RIGHTS RESERVED
