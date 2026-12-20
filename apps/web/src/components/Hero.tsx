@@ -44,7 +44,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-slate-900">
         {/* Two different hero images: one for mobile, one for desktop */}
         <img
-          src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/99453cfe-3a0d-4aea-8125-2464883f5c57.png"
+          src="/images/hero-mobile.png"
           alt="Surreal landscape"
           className="w-full h-full object-cover object-bottom hero-image-saturated md:hidden" // Only visible on mobile
           loading="eager"
@@ -52,7 +52,7 @@ export default function Hero() {
           style={{ minHeight: '100%', minWidth: '100%' }}
         />
         <img
-          src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/d2b6387f-1c06-4075-8490-09277a3428ad.png"
+          src="/images/hero-desktop.png"
           alt="Surreal landscape"
           className="w-full h-full object-cover hero-image-saturated hidden md:block" // Only visible on desktop
           loading="eager"

@@ -14,7 +14,7 @@ import { Briefcase } from 'lucide-react'; // Briefcase icon for the section head
 const experiences = [
   {
     company: 'Pharsalus games',
-    logo: 'https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/12f222d1-fc75-4132-88ee-134f6019ec52.png',
+    logo: '/images/pharsalus-games.png',
     role: 'Composer / Sound Designer',
     period: '2022 — Present',
     location: 'Remote',
@@ -24,7 +24,7 @@ const experiences = [
   },
   {
     company: 'Catagama',
-    logo: 'https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/a7652469-7b40-4c09-906b-8ca4c0e3a84e.jpg',
+    logo: '/images/catagama.jpg',
     role: 'Composer',
     period: '2020 — 2022',
     location: 'Remote',
