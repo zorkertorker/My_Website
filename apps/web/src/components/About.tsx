@@ -22,7 +22,7 @@ export default function About() {
           </h2>
           {/* Decorative GIF — purely atmospheric, no semantic meaning */}
           <img
-            src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/9364b890-daa0-4124-bf37-74355e7fb3bb.gif"
+            src="/images/about-decoration.gif"
             alt=""
             className="w-36 md:w-48 h-auto opacity-50"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
@@ -36,7 +36,7 @@ export default function About() {
             {/* Photo — square crop, semi-transparent with VHS filter applied via CSS */}
             <div className="w-full md:w-64 h-64 flex-shrink-0 overflow-hidden border border-slate-600/40">
               <img
-                src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/2abc90a6-f1d9-475e-8652-5129e342d017.png"
+                src="/images/about-portrait.png"
                 alt="Studio workspace"
                 className="w-full h-full object-cover opacity-60 vhs-distort dreamlike-filter" // vhs-distort and dreamlike-filter are custom CSS classes in global.css
               />

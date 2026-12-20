@@ -22,13 +22,13 @@ export default function Contact() {
         className="absolute inset-0 z-0 bg-slate-800"
         style={{
           backgroundImage:
-            'url(https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/6ab2ea48-e988-4469-8ad1-42456e22bdd6.jpg)',
+            'url(/images/contact-background.jpg)',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
         <img
-          src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/6ab2ea48-e988-4469-8ad1-42456e22bdd6.jpg"
+          src="/images/contact-background.jpg"
           alt=""
           className="w-full h-full object-cover"
           loading="eager"
@@ -42,7 +42,7 @@ export default function Contact() {
 
       {/* ── HELICOPTER DECORATION ── */}
       <img
-        src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/2a2f34de-a761-4b80-a112-df143684f19e.gif"
+        src="/images/contact-helicopter.gif"
         alt=""
         className="absolute -right-16 sm:right-0 -bottom-[50px] sm:bottom-auto sm:top-16 md:top-12 z-10 h-[600px] sm:h-[400px] md:h-[500px] lg:h-[600px] pointer-events-none"
       />

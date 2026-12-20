@@ -111,21 +111,21 @@ export default function MusicPlayer() {
         <div className="relative">
           {/* Flying machine GIF — floats above and behind the tab area */}
           <img
-            src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/f2f8e2d2-2215-4a52-8ae6-437adbe41875.gif"
+            src="/images/music-flying-machine.gif"
             alt=""
             className="absolute left-1/2 -translate-x-1/2 sm:left-[300px] sm:translate-x-0 md:left-1/2 md:-translate-x-1/2 top-[50px] sm:-top-[80px] md:-top-[120px] h-[540px] sm:h-[576px] md:h-[768px] lg:h-[960px] w-auto object-contain opacity-60 pointer-events-none z-0 outline-none border-0"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
           />
           {/* Train GIF — appears to the right side, lower down */}
           <img
-            src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/5c10a85c-7015-4ae6-acec-d6c91d8ea312.gif"
+            src="/images/music-train.gif"
             alt=""
             className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-[200px] md:right-[50px] lg:right-[100px] top-[500px] sm:top-[550px] md:top-[750px] lg:top-[850px] h-[280px] sm:h-[288px] md:h-[384px] lg:h-[480px] w-auto object-contain opacity-60 pointer-events-none z-0 outline-none border-0"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
           />
           {/* Car GIF — appears even lower, on the left side */}
           <img
-            src="https://dtvoeevhaseb5.cloudfront.net/uploads/mocha-import/aaef7702-ad60-4210-a7a6-b6f1d1e8ddc2/3f17fce3-9648-4d16-aa33-03fce4ee0776.gif"
+            src="/images/music-car.gif"
             alt=""
             className="absolute left-1/2 -translate-x-1/2 sm:left-[250px] sm:translate-x-0 md:left-[50px] lg:left-[100px] top-[750px] sm:top-[800px] md:top-[1300px] lg:top-[1500px] h-[280px] sm:h-[288px] md:h-[288px] lg:h-[346px] w-auto object-contain opacity-60 pointer-events-none z-0 outline-none border-0"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
