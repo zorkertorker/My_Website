@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — needed because we use useEffect and DOM access
 
+import Image from 'next/image';
+import styles from './Hero.module.css';
 import { useEffect } from 'react';
 import { ChevronDown } from 'lucide-react'; // Arrow icon used for the scroll-down button
 
@@ -37,28 +39,21 @@ export default function Hero() {
   return (
     // Full-screen section — height is set via CSS variable to avoid Instagram browser bugs
     <section
-      className="relative min-h-[500px] md:h-screen md:min-h-screen flex items-start md:items-center justify-center overflow-hidden"
+      className={`${styles.hero} relative overflow-hidden`}
       style={{ height: 'var(--app-height, 100vh)' }}
     >
       {/* ── BACKGROUND ── */}
       <div className="absolute inset-0 bg-slate-900">
-        {/* Two different hero images: one for mobile, one for desktop */}
-        <img
-          src="/images/hero-mobile.png"
-          alt="Surreal landscape"
-          className="w-full h-full object-cover object-bottom hero-image-saturated md:hidden" // Only visible on mobile
-          loading="eager"
-          decoding="async"
-          style={{ minHeight: '100%', minWidth: '100%' }}
-        />
-        <img
-          src="/images/hero-desktop.png"
-          alt="Surreal landscape"
-          className="w-full h-full object-cover hero-image-saturated hidden md:block" // Only visible on desktop
-          loading="eager"
-          decoding="async"
-          style={{ minHeight: '100%', minWidth: '100%' }}
-        />
+        <div className={styles.frame}>
+          <Image
+            src="/images/hero-kite.jpg"
+            alt="Aleksei flying a kite on a grassy hill"
+            fill
+            preload
+            sizes="(max-aspect-ratio: 1/1) 110vh, 100vw"
+            className={`${styles.photo} hero-image-saturated`}
+          />
+        </div>
         {/* Dark gradient overlay — darkens top and bottom for better text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-900/60 via-slate-900/20 to-slate-900/60" />
       </div>
@@ -67,18 +62,18 @@ export default function Hero() {
       {/* Scan lines overlay — defined in global.css as a repeating CSS pattern */}
       <div className="absolute inset-0 scan-lines pointer-events-none" />
       {/* Fake VHS recording timestamp in the top-left corner */}
-      <div className="absolute top-6 left-6 text-slate-200/70 font-mono text-sm vhs-timestamp">
+      <div className={`${styles.timestamp} absolute top-6 left-6 text-slate-200/70 font-mono text-sm vhs-timestamp`}>
         REC ● 12:34:56
       </div>
 
       {/* ── MAIN CONTENT ── */}
-      <div className="relative z-10 text-center px-6 pt-[18vh] md:pt-0">
+      <div className={`${styles.controls} absolute z-10 text-center`}>
         <div className="dreamlike-glow">
           {' '}
           {/* CSS class adds a soft glow effect */}
           {/* Artist name — uses VT323 retro pixel font */}
           <h1
-            className="text-5xl sm:text-6xl md:text-8xl font-bold mb-4 md:mb-4 text-slate-100/95 tracking-wider vhs-flicker-soft drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+            className="font-bold text-slate-100/95 tracking-wider vhs-flicker-soft drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
             style={{
               fontFamily: 'VT323, monospace',
               textShadow: '0 2px 12px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.6)',
@@ -91,33 +86,33 @@ export default function Hero() {
         </div>
 
         {/* ── NAVIGATION BUTTONS ── */}
-        {/* Grid on mobile (2 columns), flex row on desktop */}
+        {/* One row when there is room, two rows on narrower screens */}
         {/* Each button is an anchor link (#music, #videos, etc.) pointing to section IDs on the page */}
-        <div className="grid grid-cols-2 md:flex gap-3 md:gap-4 justify-center animate-fade-in-delay-2">
+        <div className={`${styles.links} animate-fade-in-delay-2`}>
           <a
             href="#music"
-            className="px-5 md:px-8 py-3 md:py-3 border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono text-sm md:text-sm font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
+            className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
             [ MUSIC ]
           </a>
           <a
             href="#videos"
-            className="px-5 md:px-8 py-3 md:py-3 border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono text-sm md:text-sm font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
+            className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
             [ VIDEOS ]
           </a>
           <a
             href="#contact"
-            className="px-5 md:px-8 py-3 md:py-3 border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono text-sm md:text-sm font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
+            className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
             [ CONTACT ]
           </a>
           <a
             href="#about"
-            className="px-5 md:px-8 py-3 md:py-3 border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono text-sm md:text-sm font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
+            className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
             [ ABOUT ]
@@ -127,7 +122,7 @@ export default function Hero() {
         {/* ── STREAMING PLATFORM ICONS ── */}
         {/* These are inline SVG icons — no image files needed, just vector paths */}
         {/* Each links to the artist profile on that streaming platform */}
-        <div className="flex gap-5 md:gap-8 justify-center mt-8 md:mt-8 animate-fade-in-delay-2">
+        <div className={`${styles.platforms} flex justify-center animate-fade-in-delay-2`}>
           {/* Apple Music */}
           <a
             href="https://music.apple.com/us/artist/zorker-torker/1576663134?l=ru"
@@ -137,7 +132,7 @@ export default function Hero() {
             aria-label="Apple Music"
           >
             <svg
-              className="w-12 h-12 md:w-16 md:h-16 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
               style={{
                 filter:
                   'drop-shadow(0 2px 12px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(0,0,0,0.6))',
@@ -157,7 +152,7 @@ export default function Hero() {
             aria-label="Spotify"
           >
             <svg
-              className="w-12 h-12 md:w-16 md:h-16 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
               style={{
                 filter:
                   'drop-shadow(0 2px 12px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(0,0,0,0.6))',
@@ -177,7 +172,7 @@ export default function Hero() {
             aria-label="VK Music"
           >
             <svg
-              className="w-12 h-12 md:w-16 md:h-16 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
               style={{
                 filter:
                   'drop-shadow(0 2px 12px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(0,0,0,0.6))',
@@ -197,7 +192,7 @@ export default function Hero() {
             aria-label="YouTube"
           >
             <svg
-              className="w-12 h-12 md:w-16 md:h-16 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
               style={{
                 filter:
                   'drop-shadow(0 2px 12px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(0,0,0,0.6))',
@@ -217,7 +212,7 @@ export default function Hero() {
             aria-label="Bandcamp"
           >
             <svg
-              className="w-12 h-12 md:w-16 md:h-16 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
+              className="drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
               style={{
                 filter:
                   'drop-shadow(0 2px 12px rgba(0,0,0,0.9)) drop-shadow(0 0 40px rgba(0,0,0,0.6))',
@@ -235,10 +230,10 @@ export default function Hero() {
       {/* Bouncing arrow at the bottom — calls scrollToAbout() when clicked */}
       <button
         onClick={scrollToAbout}
-        className="absolute bottom-20 sm:bottom-8 left-[50%] sm:left-1/2 -translate-x-1/2 text-blue-200/60 animate-bounce cursor-pointer hover:text-blue-200/80 transition-colors flex justify-center"
+        className={`${styles.scroll} absolute -translate-x-1/2 text-blue-200/60 animate-bounce cursor-pointer hover:text-blue-200/80 transition-colors flex justify-center`}
         aria-label="Scroll to about section"
       >
-        <ChevronDown className="w-16 h-16 md:w-14 md:h-14" />
+        <ChevronDown className="size-full" />
       </button>
 
       {/* ── VHS TRACKING BAR ── */}
