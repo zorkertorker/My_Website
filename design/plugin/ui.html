@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;padding:20px;background:#091322;color:#eef6ff;font:13px/1.45 system-ui,sans-serif}
+header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:12px monospace;letter-spacing:1.6px;color:#94c9fc}
+#state{letter-spacing:0;border:1px solid #33506a;border-radius:20px;padding:4px 10px}
+h1{font-size:23px;margin:17px 0 2px;letter-spacing:-.7px}p,small{color:#acbfd6;margin:4px 0 12px}small{display:block;font:12px/1.55 monospace}
+input,button,select{color:inherit;background:#15273d;border:1px solid #374d67;border-radius:7px;padding:9px 10px;font:inherit;min-width:0}
+button,select,summary{cursor:pointer}button:hover{background:#234267}button:disabled{opacity:.55;cursor:default}
+.primary{font-weight:650;width:100%;margin:8px 0 10px;color:#051628;background:#97d0ff;border:none;padding:13px}
+.primary:hover{background:#c9e6ff}select,input[type=password]{width:100%}#view{width:37%}
+label{display:flex;gap:6px;align-items:center;margin-top:8px;color:#c0d0e7}
+#status{border-left:2px solid #77d8be;padding:7px 10px;margin:8px 0;background:#112235;overflow:auto;max-height:90px;white-space:pre-wrap;overflow-wrap:anywhere}
+a{color:#a1dbff}summary{margin:9px 0}#details{border-top:1px solid #2a3c54;padding-top:10px;margin-top:8px}
+#key{margin:6px 0}#pair{margin-top:22px}.row button{flex:auto}#links{margin:5px 0 10px}#binding{margin-top:8px}
+</style>
+<header>ZT / PORTFOLIO STUDIO <span id="state">Mac</span></header>
+<h1>Из Figma на сайт</h1>
+<small>My_Website · codex/figma-studio</small>
+<div id="pair" hidden>
+<p>Запусти Studio на Mac. Вставь локальный код из Терминала. Токен GitHub сюда вводить не нужно.</p>
+<input id="key" type="password" placeholder="Код подключения" autocomplete="off">
+<button class="primary" id="connect">Подключить Mac</button>
+</div>
+<div id="work" hidden>
+<p id="info"></p>
+<button id="push" class="primary"></button>
+<small id="count"></small>
+<div class="row"><select id="view" aria-label="Макет"></select><select id="item" aria-label="Элемент"></select></div>
+<div class="row" id="binding"><button id="jump">Найти слой</button><button id="bind">Связать выделенный</button></div>
+<label><input id="move" type="checkbox">Учитывать сдвиг этого слоя</label>
+</div>
+<div role="status" id="status">Подключение…</div>
+<div id="links" hidden><a id="local" href="http://127.0.0.1:4040/" target="_blank">Сайт на Mac</a>　<a id="pr" target="_blank">GitHub / Preview</a></div>
+<details id="details" hidden><summary>Служебные слои и подключение</summary>
+<div class="row"><button id="hide">Скрыть импорт</button><button id="show">Показать импорт</button><button id="reset">Код Mac</button></div></details>
+<script>
+const $=id=>document.getElementById(id);
+let data,waiting;
+const ref=()=>$('view').value+'/'+$('item').value;
+function refresh(){
+  if(!data)return;
+  const bound=!!data.bindings[ref()];
+  $('move').checked=data.moves.includes(ref());
+  $('move').disabled=!bound||waiting;
+  $('bind').disabled=waiting||bound&&data.active;
+  $('jump').disabled=waiting||!bound;
+}
+function list(){
+  const view=$('view').value,old=$('item').value;
+  $('item').replaceChildren(...data.keys.map(k=>new Option((data.bindings[view+'/'+k]?'✓  ':'—  ')+k,k)));
+  $('item').value=old||'hero.title';refresh();
+}
+function note(s,bad=false){$('status').textContent=s;$('status').style.borderColor=bad?'#ff8b89':'#77d8be'}
+function lock(v){waiting=v;document.querySelectorAll('button,select').forEach(n=>n.disabled=v);refresh()}
+function call(type,extra={}){
+  if(waiting)return;lock(true);
+  if(type==='push'){note('Сравниваю макеты с базой и проверяю GitHub…');$('links').hidden=true}
+  parent.postMessage({pluginMessage:{type,ref:ref(),...extra}},'*')
+}
+$('connect').onclick=()=>{call('connect',{key:$('key').value.trim()});$('key').value=''};
+$('view').onchange=list;$('item').onchange=refresh;
+$('push').onclick=()=>call(data.active?'push':'baseline');
+$('bind').onclick=()=>call('bind');$('jump').onclick=()=>call('jump');
+$('move').onchange=()=>{data.moves=data.moves.filter(k=>k!==ref());if($('move').checked)data.moves.push(ref());call('move',{on:$('move').checked})};
+$('hide').onclick=()=>call('hide',{on:false});$('show').onclick=()=>call('hide',{on:true});
+$('reset').onclick=()=>{data=null;$('pair').hidden=false;$('work').hidden=$('details').hidden=$('links').hidden=true};
+window.onmessage=event=>{
+  const msg=event.data.pluginMessage;if(!msg)return;const d=msg.data;
+  if(msg.type==='idle')return lock(false);
+  if(msg.type==='note')return note(d);
+  if(msg.type==='error'){if(!data)$('pair').hidden=false;return note(d,true)}
+  if(msg.type==='pair'){$('pair').hidden=false;return note('Код нужен только для первого подключения.')}
+  if(msg.type==='ready'){
+    data=d;$('pair').hidden=true;$('work').hidden=$('details').hidden=false;
+    $('info').textContent=d.active?'В GitHub попадут правки связанных слоёв. Текст и фото общие для всех размеров. Ветка публичная.':'Перед первой правкой проверь связи. Текущее состояние станет отправной точкой. В GitHub пока ничего не уйдёт.';
+    $('push').textContent=d.active?'Отправить в GitHub и открыть сайт':'Сохранить исходное состояние';
+    $('state').textContent=d.sha.slice(0,7);
+    const views=Object.keys(d.frames),old=$('view').value;
+    $('view').replaceChildren(...views.map(v=>new Option(v,v)));$('view').value=old||'desktop';
+    $('count').textContent=views.map(v=>v+' '+Object.keys(d.bindings).filter(r=>r.startsWith(v+'/')).length+'/'+d.keys.length).join(' · ');
+    list();note('✓ связаны     — нужна привязка\nРедактируй только связанные элементы.');return;
+  }
+  if(msg.type==='done'){
+    $('state').textContent=d.sha.slice(0,7);
+    note(d.files.length?'Отправлено: '+d.files.length+' файл(а)\n'+d.edits.join(', '):'Нет новых правок для отправки. Коммит не создан.');
+    $('links').hidden=false;
+    if(d.pr.startsWith('https://github.com/zorkertorker/My_Website/'))$('pr').href=d.pr;
+  }
+};
+call('connect')
+</script></html>

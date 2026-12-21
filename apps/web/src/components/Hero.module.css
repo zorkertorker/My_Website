@@ -30,7 +30,7 @@
 }
 
 .controls h1 {
-  font-size: min(13cqw, 6.5cqh, 4rem);
+  font-size: calc(min(13cqw, 6.5cqh, 4rem) * var(--studio-title-scale, 1));
   font-size-adjust: ch-width 0.4;
   line-height: 1;
   margin-bottom: min(1.7cqh, 1rem);
@@ -102,7 +102,7 @@
   }
 
   .controls h1 {
-    font-size: min(5.2cqw, 12cqh, 6rem);
+    font-size: calc(min(5.2cqw, 12cqh, 6rem) * var(--studio-title-scale, 1));
   }
 
   .links {
