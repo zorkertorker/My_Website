@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — needs useState for the tab switcher
 
+import { designValue } from "@/design/value";
+
 import { useState } from 'react';
 import { Disc3 } from 'lucide-react'; // Spinning disc icon for the section header
 
@@ -98,34 +100,34 @@ export default function MusicPlayer() {
         {/* Section header */}
         <div className="flex items-center gap-3 mb-4">
           <Disc3 className="w-8 h-8 text-blue-300/60" />
-          <h2 className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
-            // MUSIC
+          <h2 data-design="music.title" className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
+            {designValue("music.title", "// MUSIC")}
           </h2>
         </div>
-        <p className="text-slate-400 mb-8 text-sm font-mono tracking-wider">
-          SELECTED COMPOSITIONS
+        <p data-design="music.subtitle" className="text-slate-400 mb-8 text-sm font-mono tracking-wider">
+          {designValue("music.subtitle", "SELECTED COMPOSITIONS")}
         </p>
 
         {/* ── TABS + DECORATIVE GIFS ── */}
         {/* The GIFs are absolutely positioned so they float behind/around the music player */}
         <div className="relative">
           {/* Flying machine GIF — floats above and behind the tab area */}
-          <img
-            src="/images/music-flying-machine.gif"
+          <img data-design="music.aircraft"
+            src={designValue("music.aircraft", "/images/music-flying-machine.gif")}
             alt=""
             className="absolute left-1/2 -translate-x-1/2 sm:left-[300px] sm:translate-x-0 md:left-1/2 md:-translate-x-1/2 top-[50px] sm:-top-[80px] md:-top-[120px] h-[540px] sm:h-[576px] md:h-[768px] lg:h-[960px] w-auto object-contain opacity-60 pointer-events-none z-0 outline-none border-0"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
           />
           {/* Train GIF — appears to the right side, lower down */}
-          <img
-            src="/images/music-train.gif"
+          <img data-design="music.train"
+            src={designValue("music.train", "/images/music-train.gif")}
             alt=""
             className="absolute left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-[200px] md:right-[50px] lg:right-[100px] top-[500px] sm:top-[550px] md:top-[750px] lg:top-[850px] h-[280px] sm:h-[288px] md:h-[384px] lg:h-[480px] w-auto object-contain opacity-60 pointer-events-none z-0 outline-none border-0"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
           />
           {/* Car GIF — appears even lower, on the left side */}
-          <img
-            src="/images/music-car.gif"
+          <img data-design="music.car"
+            src={designValue("music.car", "/images/music-car.gif")}
             alt=""
             className="absolute left-1/2 -translate-x-1/2 sm:left-[250px] sm:translate-x-0 md:left-[50px] lg:left-[100px] top-[750px] sm:top-[800px] md:top-[1300px] lg:top-[1500px] h-[280px] sm:h-[288px] md:h-[288px] lg:h-[346px] w-auto object-contain opacity-60 pointer-events-none z-0 outline-none border-0"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
@@ -134,7 +136,7 @@ export default function MusicPlayer() {
           {/* ── TAB BUTTONS ── */}
           {/* z-10 keeps them above the background GIFs */}
           <div className="flex gap-2 mb-8 relative z-10">
-            <button
+            <button data-design="music.tab.artist"
               onClick={() => setActiveTab('zorker-torker')}
               className={`px-6 py-3 font-mono text-sm tracking-wider border transition-all duration-300 ${
                 activeTab === 'zorker-torker'
@@ -142,9 +144,9 @@ export default function MusicPlayer() {
                   : 'border-slate-600/40 bg-slate-950/40 text-slate-400 hover:border-slate-500/60 hover:text-slate-300' // Inactive style
               }`}
             >
-              ZORKER TORKER
+              {designValue("music.tab.artist", "ZORKER TORKER")}
             </button>
-            <button
+            <button data-design="music.tab.games"
               onClick={() => setActiveTab('video-games')}
               className={`px-6 py-3 font-mono text-sm tracking-wider border transition-all duration-300 ${
                 activeTab === 'video-games'
@@ -152,7 +154,7 @@ export default function MusicPlayer() {
                   : 'border-slate-600/40 bg-slate-950/40 text-slate-400 hover:border-slate-500/60 hover:text-slate-300'
               }`}
             >
-              VIDEO GAMES
+              {designValue("music.tab.games", "VIDEO GAMES")}
             </button>
           </div>
         </div>
@@ -189,10 +191,10 @@ export default function MusicPlayer() {
                   <div className="flex items-center gap-4 mb-3">
                     <span className="text-blue-300/60 font-mono text-sm">0{index + 1}</span>
                     <div>
-                      <h3 className="text-slate-100/90 font-mono text-sm tracking-wide">
-                        {track.title}
+                      <h3 data-design={`music.track.${index}.title`} className="text-slate-100/90 font-mono text-sm tracking-wide">
+                        {designValue(`music.track.${index}.title`, track.title)}
                       </h3>
-                      <p className="text-slate-500 font-mono text-xs">{track.artist}</p>
+                      <p data-design={`music.track.${index}.artist`} className="text-slate-500 font-mono text-xs">{designValue(`music.track.${index}.artist`, track.artist)}</p>
                     </div>
                   </div>
                   {/* Bandcamp embedded track player */}

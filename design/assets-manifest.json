@@ -1,0 +1,12 @@
+{
+  "hero.background": "/images/hero-kite.jpg",
+  "about.portrait": "/images/about-portrait.png",
+  "about.decoration": "/images/about-decoration.gif",
+  "music.aircraft": "/images/music-flying-machine.gif",
+  "music.train": "/images/music-train.gif",
+  "music.car": "/images/music-car.gif",
+  "experience.0.logo": "/images/pharsalus-games.png",
+  "experience.1.logo": "/images/catagama.jpg",
+  "contact.background": "/images/contact-background.jpg",
+  "contact.helicopter": "/images/contact-helicopter.gif"
+}

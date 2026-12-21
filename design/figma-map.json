@@ -1,0 +1,378 @@
+{
+  "version": 1,
+  "frames": {
+    "desktop": "10:2",
+    "tablet": "11:2",
+    "mobile": "12:2"
+  },
+  "elements": {
+    "hero.timestamp": {
+      "component": "Hero.tsx",
+      "kind": "text",
+      "label": "REC ● 12:34:56"
+    },
+    "hero.title": {
+      "component": "Hero.tsx",
+      "kind": "text",
+      "label": "ALEKSEI BAGMUT"
+    },
+    "hero.nav.music": {
+      "component": "Hero.tsx",
+      "kind": "button",
+      "label": "[ MUSIC ]"
+    },
+    "hero.nav.videos": {
+      "component": "Hero.tsx",
+      "kind": "button",
+      "label": "[ VIDEOS ]"
+    },
+    "hero.nav.contact": {
+      "component": "Hero.tsx",
+      "kind": "button",
+      "label": "[ CONTACT ]"
+    },
+    "hero.nav.about": {
+      "component": "Hero.tsx",
+      "kind": "button",
+      "label": "[ ABOUT ]"
+    },
+    "hero.background": {
+      "component": "Hero.tsx",
+      "kind": "image",
+      "label": "hero-kite.jpg"
+    },
+    "hero.social.apple": {
+      "component": "Hero.tsx",
+      "kind": "box",
+      "label": "Apple Music",
+      "manual": true
+    },
+    "hero.social.spotify": {
+      "component": "Hero.tsx",
+      "kind": "box",
+      "label": "Spotify",
+      "manual": true
+    },
+    "hero.social.vk": {
+      "component": "Hero.tsx",
+      "kind": "box",
+      "label": "VK Music",
+      "manual": true
+    },
+    "hero.social.youtube": {
+      "component": "Hero.tsx",
+      "kind": "box",
+      "label": "YouTube",
+      "manual": true
+    },
+    "hero.social.bandcamp": {
+      "component": "Hero.tsx",
+      "kind": "box",
+      "label": "Bandcamp",
+      "manual": true
+    },
+    "about.title": {
+      "component": "About.tsx",
+      "kind": "text",
+      "label": "// ABOUT"
+    },
+    "about.bio.0": {
+      "component": "About.tsx",
+      "kind": "text",
+      "label": "Welcome to the island of my dreams!"
+    },
+    "about.bio.1": {
+      "component": "About.tsx",
+      "kind": "text",
+      "label": "My name is Aleksei — I'm a composer and visual artist. Here you'll find music from Zorker Torker project, as well as soundtracks for games I've worked on."
+    },
+    "about.bio.2": {
+      "component": "About.tsx",
+      "kind": "text",
+      "label": "If you need music for your game or movie, feel free to get in touch via email! Let's create something truly unic and vibrant together wherever you are in the world!"
+    },
+    "about.portrait": {
+      "component": "About.tsx",
+      "kind": "image",
+      "label": "about-portrait.png"
+    },
+    "about.decoration": {
+      "component": "About.tsx",
+      "kind": "image",
+      "label": "about-decoration.gif"
+    },
+    "videos.title": {
+      "component": "GameAudio.tsx",
+      "kind": "text",
+      "label": "// VIDEOS"
+    },
+    "music.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "// MUSIC"
+    },
+    "music.subtitle": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "SELECTED COMPOSITIONS"
+    },
+    "music.tab.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "button",
+      "label": "ZORKER TORKER"
+    },
+    "music.tab.games": {
+      "component": "MusicPlayer.tsx",
+      "kind": "button",
+      "label": "VIDEO GAMES"
+    },
+    "music.aircraft": {
+      "component": "MusicPlayer.tsx",
+      "kind": "image",
+      "label": "music-flying-machine.gif"
+    },
+    "music.train": {
+      "component": "MusicPlayer.tsx",
+      "kind": "image",
+      "label": "music-train.gif"
+    },
+    "music.car": {
+      "component": "MusicPlayer.tsx",
+      "kind": "image",
+      "label": "music-car.gif"
+    },
+    "music.track.0.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "New Era (ambient)",
+      "first": true
+    },
+    "music.track.1.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Boss Fight Theme",
+      "first": true
+    },
+    "music.track.2.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Dreamlight Mall",
+      "first": true
+    },
+    "music.track.3.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Final Boss",
+      "first": true
+    },
+    "music.track.4.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Sneaky Games",
+      "first": true
+    },
+    "music.track.5.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Meta Theme",
+      "first": true
+    },
+    "music.track.6.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Main Theme Casual",
+      "first": true
+    },
+    "music.track.7.title": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Theory of Everything",
+      "first": true
+    },
+    "music.track.0.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "music.track.1.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Aleksei Bagmut",
+      "manual": true
+    },
+    "music.track.2.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "music.track.3.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "music.track.4.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "music.track.5.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "music.track.6.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "music.track.7.artist": {
+      "component": "MusicPlayer.tsx",
+      "kind": "text",
+      "label": "Zorker Torker",
+      "manual": true
+    },
+    "experience.title": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "// EXPERIENCE"
+    },
+    "experience.subtitle": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "PROFESSIONAL BACKGROUND"
+    },
+    "experience.0.company": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Pharsalus games"
+    },
+    "experience.1.company": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Catagama"
+    },
+    "experience.0.role": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Composer / Sound Designer"
+    },
+    "experience.1.role": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Composer"
+    },
+    "experience.0.description": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Creating soundtracks and UI sounds"
+    },
+    "experience.1.description": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Creating soundtracks and UI sounds."
+    },
+    "experience.0.location": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Remote",
+      "manual": true
+    },
+    "experience.1.location": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "Remote",
+      "manual": true
+    },
+    "experience.0.period": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "2022 — Present"
+    },
+    "experience.1.period": {
+      "component": "Experience.tsx",
+      "kind": "text",
+      "label": "2020 — 2022"
+    },
+    "experience.0.logo": {
+      "component": "Experience.tsx",
+      "kind": "image",
+      "label": "pharsalus-games.png"
+    },
+    "experience.1.logo": {
+      "component": "Experience.tsx",
+      "kind": "image",
+      "label": "catagama.jpg"
+    },
+    "listen.title": {
+      "component": "StreamingLinks.tsx",
+      "kind": "text",
+      "label": "// LISTEN"
+    },
+    "listen.subtitle": {
+      "component": "StreamingLinks.tsx",
+      "kind": "text",
+      "label": "STREAM MY MUSIC ON YOUR FAVORITE PLATFORM"
+    },
+    "listen.0.label": {
+      "component": "StreamingLinks.tsx",
+      "kind": "text",
+      "label": "Apple Music"
+    },
+    "listen.1.label": {
+      "component": "StreamingLinks.tsx",
+      "kind": "text",
+      "label": "Spotify"
+    },
+    "listen.2.label": {
+      "component": "StreamingLinks.tsx",
+      "kind": "text",
+      "label": "VK Music"
+    },
+    "contact.title": {
+      "component": "Contact.tsx",
+      "kind": "text",
+      "label": "// CONTACT"
+    },
+    "contact.subtitle": {
+      "component": "Contact.tsx",
+      "kind": "text",
+      "label": "FOR INQUIRIES & COLLABORATIONS"
+    },
+    "contact.label": {
+      "component": "Contact.tsx",
+      "kind": "text",
+      "label": "EMAIL"
+    },
+    "contact.handle": {
+      "component": "Contact.tsx",
+      "kind": "text",
+      "label": "@zorker_torker"
+    },
+    "contact.address": {
+      "component": "Contact.tsx",
+      "kind": "locked",
+      "label": "zorkertorker@gmail.com"
+    },
+    "contact.footer": {
+      "component": "Contact.tsx",
+      "kind": "text",
+      "label": "© 2026 ALEXEI BAGMUT / ALL RIGHTS RESERVED"
+    },
+    "contact.background": {
+      "component": "Contact.tsx",
+      "kind": "image",
+      "label": "contact-background.jpg"
+    },
+    "contact.helicopter": {
+      "component": "Contact.tsx",
+      "kind": "image",
+      "label": "contact-helicopter.gif"
+    }
+  }
+}
