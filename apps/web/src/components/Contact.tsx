@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — static content, consistent with other sections
 
+import { designValue } from "@/design/value";
+
 import { Mail } from 'lucide-react'; // Email icon used next to the email address
 
 // ─────────────────────────────────────────────
@@ -22,13 +24,13 @@ export default function Contact() {
         className="absolute inset-0 z-0 bg-slate-800"
         style={{
           backgroundImage:
-            'url(/images/contact-background.jpg)',
+            'url(' + designValue('contact.background', '/images/contact-background.jpg') + ')',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
-        <img
-          src="/images/contact-background.jpg"
+        <img data-design="contact.background"
+          src={designValue("contact.background", "/images/contact-background.jpg")}
           alt=""
           className="w-full h-full object-cover"
           loading="eager"
@@ -41,8 +43,8 @@ export default function Contact() {
 
 
       {/* ── HELICOPTER DECORATION ── */}
-      <img
-        src="/images/contact-helicopter.gif"
+      <img data-design="contact.helicopter"
+        src={designValue("contact.helicopter", "/images/contact-helicopter.gif")}
         alt=""
         className="absolute -right-16 sm:right-0 -bottom-[50px] sm:bottom-auto sm:top-16 md:top-12 z-10 h-[600px] sm:h-[400px] md:h-[500px] lg:h-[600px] pointer-events-none"
       />
@@ -56,12 +58,12 @@ export default function Contact() {
       {/* ── CONTENT ── */}
       <div className="relative z-30 max-w-4xl mx-auto">
 
-        <h2 className="text-4xl font-bold mb-4 text-slate-100/80 tracking-widest font-mono">
-          // CONTACT
+        <h2 data-design="contact.title" className="text-4xl font-bold mb-4 text-slate-100/80 tracking-widest font-mono">
+          {designValue("contact.title", "// CONTACT")}
         </h2>
 
-        <p className="text-slate-400 mb-16 text-sm font-mono tracking-wider">
-          FOR INQUIRIES & COLLABORATIONS
+        <p data-design="contact.subtitle" className="text-slate-400 mb-16 text-sm font-mono tracking-wider">
+          {designValue("contact.subtitle", "FOR INQUIRIES & COLLABORATIONS")}
         </p>
 
 
@@ -72,8 +74,8 @@ export default function Contact() {
 
             <div>
 
-              <h3 className="text-xl font-mono text-slate-100/90 mb-4 tracking-wider">
-                EMAIL
+              <h3 data-design="contact.label" className="text-xl font-mono text-slate-100/90 mb-4 tracking-wider">
+                {designValue("contact.label", "EMAIL")}
               </h3>
 
               <a
@@ -85,12 +87,12 @@ export default function Contact() {
                   <Mail className="w-5 h-5" />
                 </div>
 
-                <span>zorkertorker@gmail.com</span>
+                <span data-design="contact.address">zorkertorker@gmail.com</span>
 
               </a>
 
-              <p className="mt-3 text-slate-400 font-mono text-sm tracking-wider">
-                @zorker_torker
+              <p data-design="contact.handle" className="mt-3 text-slate-400 font-mono text-sm tracking-wider">
+                {designValue("contact.handle", "@zorker_torker")}
               </p>
 
             </div>
@@ -103,8 +105,8 @@ export default function Contact() {
         {/* ── FOOTER ── */}
         <footer className="mt-16 text-center text-slate-300 text-[8px] font-mono tracking-wider">
 
-          <p className="inline-block px-2 py-1 bg-slate-900/15 backdrop-blur-sm rounded">
-            © 2026 ALEXEI BAGMUT / ALL RIGHTS RESERVED
+          <p data-design="contact.footer" className="inline-block px-2 py-1 bg-slate-900/15 backdrop-blur-sm rounded">
+            {designValue("contact.footer", "© 2026 ALEXEI BAGMUT / ALL RIGHTS RESERVED")}
           </p>
 
           <p className="mt-2 text-slate-700"></p>

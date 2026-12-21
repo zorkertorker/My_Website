@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — static content, but consistent with other sections
 
+import { designValue } from "@/design/value";
+
 import { Music, ExternalLink } from 'lucide-react'; // Icons for the header and card links
 
 // ─────────────────────────────────────────────
@@ -61,12 +63,12 @@ export default function StreamingLinks() {
         {/* Section header */}
         <div className="flex items-center gap-3 mb-4">
           <Music className="w-8 h-8 text-blue-300/60" />
-          <h2 className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
-            // LISTEN
+          <h2 data-design="listen.title" className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
+            {designValue("listen.title", "// LISTEN")}
           </h2>
         </div>
-        <p className="text-slate-400 mb-12 text-sm font-mono tracking-wider">
-          STREAM MY MUSIC ON YOUR FAVORITE PLATFORM
+        <p data-design="listen.subtitle" className="text-slate-400 mb-12 text-sm font-mono tracking-wider">
+          {designValue("listen.subtitle", "STREAM MY MUSIC ON YOUR FAVORITE PLATFORM")}
         </p>
 
         {/* ── PLATFORM CARDS ── */}
@@ -86,8 +88,8 @@ export default function StreamingLinks() {
                 {service.icon}
               </div>
               {/* Platform name */}
-              <span className="text-slate-200 font-mono text-sm tracking-wider">
-                {service.name}
+              <span data-design={`listen.${index}.label`} className="text-slate-200 font-mono text-sm tracking-wider">
+                {designValue(`listen.${index}.label`, service.name)}
               </span>
               {/* Small external link arrow — gets brighter on hover */}
               <ExternalLink className="w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-colors duration-300" />

@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — no interactivity, but kept consistent with the rest
 
+import { designValue } from "@/design/value";
+
 import { Briefcase } from 'lucide-react'; // Briefcase icon for the section header
 
 // ─────────────────────────────────────────────
@@ -45,12 +47,12 @@ export default function Experience() {
         {/* Section header */}
         <div className="flex items-center gap-2 mb-2">
           <Briefcase className="w-6 h-6 text-blue-300/60" />
-          <h2 className="text-3xl font-bold text-slate-100/80 tracking-widest font-mono">
-            // EXPERIENCE
+          <h2 data-design="experience.title" className="text-3xl font-bold text-slate-100/80 tracking-widest font-mono">
+            {designValue("experience.title", "// EXPERIENCE")}
           </h2>
         </div>
-        <p className="text-slate-400 mb-8 text-sm font-mono tracking-wider">
-          PROFESSIONAL BACKGROUND
+        <p data-design="experience.subtitle" className="text-slate-400 mb-8 text-sm font-mono tracking-wider">
+          {designValue("experience.subtitle", "PROFESSIONAL BACKGROUND")}
         </p>
 
         {/* ── EXPERIENCE CARDS ── */}
@@ -71,9 +73,9 @@ export default function Experience() {
                 {/* Square box — shows the logo image if available, otherwise shows "LOGO" placeholder */}
                 <div className="w-16 h-16 md:w-20 md:h-20 flex-shrink-0 border border-slate-600/40 bg-slate-900/60 flex items-center justify-center overflow-hidden">
                   {exp.logo ? (
-                    <img
-                      src={exp.logo}
-                      alt={`${exp.company} logo`}
+                    <img data-design={`experience.${index}.logo`}
+                      src={designValue(`experience.${index}.logo`, exp.logo)}
+                      alt={`${designValue(`experience.${index}.company`, exp.company)} logo`}
                       className="w-full h-full object-contain p-1.5 opacity-80"
                     />
                   ) : (
@@ -86,20 +88,20 @@ export default function Experience() {
                   {/* Top row: company + role on the left, period + location on the right */}
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-2">
                     <div>
-                      <h3 className="text-lg text-slate-100/90 font-mono tracking-wide">
-                        {exp.company}
+                      <h3 data-design={`experience.${index}.company`} className="text-lg text-slate-100/90 font-mono tracking-wide">
+                        {designValue(`experience.${index}.company`, exp.company)}
                       </h3>
-                      <p className="text-blue-300/80 font-mono text-sm">{exp.role}</p>
+                      <p data-design={`experience.${index}.role`} className="text-blue-300/80 font-mono text-sm">{designValue(`experience.${index}.role`, exp.role)}</p>
                     </div>
                     <div className="sm:text-right">
-                      <p className="text-slate-400 font-mono text-sm">{exp.period}</p>
-                      <p className="text-slate-500 font-mono text-xs">{exp.location}</p>
+                      <p data-design={`experience.${index}.period`} className="text-slate-400 font-mono text-sm">{designValue(`experience.${index}.period`, exp.period)}</p>
+                      <p data-design={`experience.${index}.location`} className="text-slate-500 font-mono text-xs">{designValue(`experience.${index}.location`, exp.location)}</p>
                     </div>
                   </div>
 
                   {/* Short description of what was done */}
-                  <p className="text-slate-300/80 font-mono text-sm leading-relaxed mb-3">
-                    {exp.description}
+                  <p data-design={`experience.${index}.description`} className="text-slate-300/80 font-mono text-sm leading-relaxed mb-3">
+                    {designValue(`experience.${index}.description`, exp.description)}
                   </p>
 
                   {/* ── PROJECTS ── */}

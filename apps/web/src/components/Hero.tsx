@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — needed because we use useEffect and DOM access
 
+import { designValue } from "@/design/value";
+
 import Image from 'next/image';
 import styles from './Hero.module.css';
 import { useEffect } from 'react';
@@ -45,8 +47,8 @@ export default function Hero() {
       {/* ── BACKGROUND ── */}
       <div className="absolute inset-0 bg-slate-900">
         <div className={styles.frame}>
-          <Image
-            src="/images/hero-kite.jpg"
+          <Image data-design="hero.background"
+            src={designValue("hero.background", "/images/hero-kite.jpg")}
             alt="Aleksei flying a kite on a grassy hill"
             fill
             preload
@@ -62,8 +64,8 @@ export default function Hero() {
       {/* Scan lines overlay — defined in global.css as a repeating CSS pattern */}
       <div className="absolute inset-0 scan-lines pointer-events-none" />
       {/* Fake VHS recording timestamp in the top-left corner */}
-      <div className={`${styles.timestamp} absolute top-6 left-6 text-slate-200/70 font-mono text-sm vhs-timestamp`}>
-        REC ● 12:34:56
+      <div data-design="hero.timestamp" className={`${styles.timestamp} absolute top-6 left-6 text-slate-200/70 font-mono text-sm vhs-timestamp`}>
+        {designValue("hero.timestamp", "REC ● 12:34:56")}
       </div>
 
       {/* ── MAIN CONTENT ── */}
@@ -72,14 +74,14 @@ export default function Hero() {
           {' '}
           {/* CSS class adds a soft glow effect */}
           {/* Artist name — uses VT323 retro pixel font */}
-          <h1
+          <h1 data-design="hero.title"
             className="font-bold text-slate-100/95 tracking-wider vhs-flicker-soft drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]"
             style={{
               fontFamily: 'VT323, monospace',
               textShadow: '0 2px 12px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.6)',
             }}
           >
-            ALEKSEI BAGMUT
+            {designValue("hero.title", "ALEKSEI BAGMUT")}
           </h1>
           {/* Subtitle is commented out — can be re-enabled later */}
           {/* <p>GAME COMPOSER & SOUND DESIGNER</p> */}
@@ -89,33 +91,33 @@ export default function Hero() {
         {/* One row when there is room, two rows on narrower screens */}
         {/* Each button is an anchor link (#music, #videos, etc.) pointing to section IDs on the page */}
         <div className={`${styles.links} animate-fade-in-delay-2`}>
-          <a
+          <a data-design="hero.nav.music"
             href="#music"
             className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
-            [ MUSIC ]
+            {designValue("hero.nav.music", "[ MUSIC ]")}
           </a>
-          <a
+          <a data-design="hero.nav.videos"
             href="#videos"
             className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
-            [ VIDEOS ]
+            {designValue("hero.nav.videos", "[ VIDEOS ]")}
           </a>
-          <a
+          <a data-design="hero.nav.contact"
             href="#contact"
             className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
-            [ CONTACT ]
+            {designValue("hero.nav.contact", "[ CONTACT ]")}
           </a>
-          <a
+          <a data-design="hero.nav.about"
             href="#about"
             className="border-2 border-blue-200/70 md:border-blue-200/30 text-blue-100 md:text-slate-100/95 font-mono font-semibold tracking-wider hover:bg-blue-300/20 hover:border-blue-100/90 hover:text-white transition-all duration-300 dreamlike-button text-center bg-slate-900/20 backdrop-blur-sm shadow-sm md:shadow-[0_2px_8px_rgba(0,0,0,0.15)]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.7)' }}
           >
-            [ ABOUT ]
+            {designValue("hero.nav.about", "[ ABOUT ]")}
           </a>
         </div>
 
@@ -124,7 +126,7 @@ export default function Hero() {
         {/* Each links to the artist profile on that streaming platform */}
         <div className={`${styles.platforms} flex justify-center animate-fade-in-delay-2`}>
           {/* Apple Music */}
-          <a
+          <a data-design="hero.social.apple"
             href="https://music.apple.com/us/artist/zorker-torker/1576663134?l=ru"
             target="_blank"
             rel="noopener noreferrer"
@@ -144,7 +146,7 @@ export default function Hero() {
             </svg>
           </a>
           {/* Spotify */}
-          <a
+          <a data-design="hero.social.spotify"
             href="https://open.spotify.com/artist/3eNOsm0EoSkhT8eHP2l9aa?si=6ezM"
             target="_blank"
             rel="noopener noreferrer"
@@ -164,7 +166,7 @@ export default function Hero() {
             </svg>
           </a>
           {/* VK Music */}
-          <a
+          <a data-design="hero.social.vk"
             href="https://share.boom.ru/artist/19235554?share_auth=023bb971d791d1d731811a628f5db0"
             target="_blank"
             rel="noopener noreferrer"
@@ -184,7 +186,7 @@ export default function Hero() {
             </svg>
           </a>
           {/* YouTube */}
-          <a
+          <a data-design="hero.social.youtube"
             href="https://www.youtube.com/channel/UC7vpVo97UAcUmrg2rpTfkbQ"
             target="_blank"
             rel="noopener noreferrer"
@@ -204,7 +206,7 @@ export default function Hero() {
             </svg>
           </a>
           {/* Bandcamp */}
-          <a
+          <a data-design="hero.social.bandcamp"
             href="https://zorkertorker.bandcamp.com/"
             target="_blank"
             rel="noopener noreferrer"

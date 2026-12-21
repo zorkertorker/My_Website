@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — needs useState for the mobile carousel
 
+import { designValue } from "@/design/value";
+
 import { useState } from 'react';
 import { Video, ChevronLeft, ChevronRight } from 'lucide-react'; // Icons for the header and carousel arrows
 
@@ -45,8 +47,8 @@ export default function GameAudio() {
         {/* Section header */}
         <div className="flex items-center gap-3 mb-4">
           <Video className="w-8 h-8 text-blue-300/60" />
-          <h2 className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
-            // VIDEOS
+          <h2 data-design="videos.title" className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
+            {designValue("videos.title", "// VIDEOS")}
           </h2>
         </div>
         <div className="mb-12" />

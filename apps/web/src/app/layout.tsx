@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import './global.css';
+import '../design/overrides.css';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {

@@ -1,5 +1,7 @@
 'use client'; // Runs in the browser — no server-side logic needed here, just static content
 
+import { designValue } from "@/design/value";
+
 // ─────────────────────────────────────────────
 // ABOUT SECTION
 // Displays a short bio with a photo and description text.
@@ -17,12 +19,12 @@ export default function About() {
         {/* ── HEADER ROW ── */}
         {/* Section title on the left, a decorative animated gif on the right */}
         <div className="flex items-start justify-between mb-12">
-          <h2 className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
-            // ABOUT
+          <h2 data-design="about.title" className="text-4xl font-bold text-slate-100/80 tracking-widest font-mono">
+            {designValue("about.title", "// ABOUT")}
           </h2>
           {/* Decorative GIF — purely atmospheric, no semantic meaning */}
-          <img
-            src="/images/about-decoration.gif"
+          <img data-design="about.decoration"
+            src={designValue("about.decoration", "/images/about-decoration.gif")}
             alt=""
             className="w-36 md:w-48 h-auto opacity-50"
             style={{ filter: 'drop-shadow(0 0 15px rgba(100, 150, 200, 0.4))' }}
@@ -35,8 +37,8 @@ export default function About() {
           <div className="flex flex-col md:flex-row gap-8 items-start">
             {/* Photo — square crop, semi-transparent with VHS filter applied via CSS */}
             <div className="w-full md:w-64 h-64 flex-shrink-0 overflow-hidden border border-slate-600/40">
-              <img
-                src="/images/about-portrait.png"
+              <img data-design="about.portrait"
+                src={designValue("about.portrait", "/images/about-portrait.png")}
                 alt="Studio workspace"
                 className="w-full h-full object-cover opacity-60 vhs-distort dreamlike-filter" // vhs-distort and dreamlike-filter are custom CSS classes in global.css
               />
@@ -44,17 +46,15 @@ export default function About() {
 
             {/* Bio text — written by the artist, split into paragraphs */}
             <div className="flex-1 text-slate-300 space-y-4 font-mono text-sm leading-relaxed">
-              <p>Welcome to the island of my dreams!</p>
-              <p>
-                My name is Aleksei — I'm a composer and visual artist. Here you'll find music from
-                Zorker Torker project, as well as soundtracks for games I've worked on.
+              <p data-design="about.bio.0">{designValue("about.bio.0", "Welcome to the island of my dreams!")}</p>
+              <p data-design="about.bio.1">
+                {designValue("about.bio.1", "My name is Aleksei — I'm a composer and visual artist. Here you'll find music from Zorker Torker project, as well as soundtracks for games I've worked on.")}
               </p>
               <p>
                 
               </p>
-              <p>
-                If you need music for your game or movie, feel free to get in touch via email! Let's
-                create something truly unic and vibrant together wherever you are in the world!
+              <p data-design="about.bio.2">
+                {designValue("about.bio.2", "If you need music for your game or movie, feel free to get in touch via email! Let's create something truly unic and vibrant together wherever you are in the world!")}
               </p>
 
               {/* ── HIDDEN: Genre tags ──
