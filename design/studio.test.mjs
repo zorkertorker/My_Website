@@ -163,3 +163,22 @@ test('Plugin reads three frames, binds once, and sends the changed title',async(
   assert.deepEqual(messages.filter(m=>m.type==='error'),[]);
   assert.equal(calls[2].snapshot[title].text,'New');assert.equal(calls[1].snapshot[title].text,'ALEKSEI BAGMUT');
 });
+test('Pairing survives unavailable Figma storage and shows a useful error on failed scan',async()=>{
+  const messages=[],page={id:'2:24',type:'PAGE'};
+  const unavailable=async()=>{throw undefined};
+  const figma={currentPage:page,clientStorage:{getAsync:unavailable,setAsync:unavailable},
+    ui:{postMessage:m=>messages.push(m)},showUI(){},
+    getNodeByIdAsync:async id=>id===page.id?page:{id,type:'FRAME',parent:page,findAll:()=>[]}};
+  const fetch=async()=>({ok:true,json:async()=>({map,sha:'a'.repeat(40)})});
+  vm.runInNewContext(fs.readFileSync(new URL('./plugin/code.js',import.meta.url),'utf8'),{figma,__html__:'',fetch});
+  await figma.ui.onmessage({type:'connect'});
+  assert.equal(messages[0].type,'pair');
+  await figma.ui.onmessage({type:'connect',key:'manual'});
+  assert.ok(messages.some(m=>m.type==='ready'));
+  assert.equal(messages.at(-2).type,'note');
+  figma.getNodeByIdAsync=unavailable;
+  await figma.ui.onmessage({type:'connect',key:'manual'});
+  assert.equal(messages.at(-2).type,'error');
+  assert.match(messages.at(-2).data,/макеты/);
+  assert.equal(messages.at(-1).type,'idle');
+});

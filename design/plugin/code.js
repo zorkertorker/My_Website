@@ -13,7 +13,8 @@ async function request(action,body={}){
       headers:{'Content-Type':'application/json','X-Studio-Key':key},
       body:JSON.stringify(Object.assign({action},body))});
   }catch(err){fail('Нет связи с Mac. Запусти Studio и проверь локальное подключение.')}
-  const data=await r.json();
+  let data;
+  try{data=await r.json()}catch(err){fail('Не удалось прочитать ответ Studio. Перезапусти сервер на Mac.')}
   if(!r.ok)fail(data.error||'Ошибка соединения');
   return data;
 }
@@ -70,7 +71,7 @@ function report(){
 async function scan(){
   const p=await figma.getNodeByIdAsync('2:24');
   if(!p||p.type!=='PAGE')return fail('Нужен файл Zorker-Torker и страница Redesign.');
-  await figma.setCurrentPageAsync(p);
+  if(!figma.currentPage||figma.currentPage.id!==p.id)await figma.setCurrentPageAsync(p);
   const local={},found={};
   for(const [view,id] of Object.entries(session.map.frames)){
     const root=await figma.getNodeByIdAsync(id);
@@ -103,11 +104,21 @@ function snapshot(){
 async function run(msg){
   if(msg.type==='connect'){
     session=null;
-    key=msg.key||await figma.clientStorage.getAsync('studio-pair');
+    key=msg.key;
+    if(!key){
+      try{key=await figma.clientStorage.getAsync('studio-pair')}
+      catch(err){send('pair','Введи код вручную. Figma не смогла прочитать сохранённый код.');return}
+    }
     if(!key){send('pair',null);return}
     const data=await request('status');
-    await figma.clientStorage.setAsync('studio-pair',key);
-    session=data;await scan();return;
+    send('note','Mac подключён. Проверяю три макета в Figma…');
+    session=data;
+    await scan();
+    if(msg.key){
+      try{await figma.clientStorage.setAsync('studio-pair',key)}
+      catch(err){send('note','Mac подключён. При следующем запуске код нужно будет ввести заново.')}
+    }
+    return;
   }
   if(!session)fail('Подключись к Mac');
   if(msg.type==='bind'){
@@ -166,6 +177,11 @@ async function run(msg){
 }
 figma.ui.onmessage=async msg=>{
   if(busy)return;busy=true;
-  try{await run(msg)}catch(e){send('error',String(e.message))}
+  try{await run(msg)}catch(e){
+    const fallback=msg.type==='connect'&&session?'Mac подключён. Не удалось прочитать макеты. Открой Redesign и повтори подключение.':'Ошибка плагина. Закрой его и запусти заново.';
+    const raw=typeof e==='string'?e:e&&e.message;
+    const message=typeof raw==='string'&&raw.trim()&&!['null','undefined'].includes(raw.trim())?raw:fallback;
+    send('error',key?message.split(key).join('•••'):message);
+  }
   finally{busy=false;send('idle',null)}
 };

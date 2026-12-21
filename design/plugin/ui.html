@@ -19,7 +19,7 @@ a{color:#a1dbff}summary{margin:9px 0}#details{border-top:1px solid #2a3c54;paddi
 <div id="pair" hidden>
 <p>Запусти Studio на Mac. Вставь локальный код из Терминала. Токен GitHub сюда вводить не нужно.</p>
 <input id="key" type="password" placeholder="Код подключения" autocomplete="off">
-<button class="primary" id="connect">Подключить Mac</button>
+<button class="primary" id="connect" type="button">Подключить Mac</button>
 </div>
 <div id="work" hidden>
 <p id="info"></p>
@@ -57,7 +57,20 @@ function call(type,extra={}){
   if(type==='push'){note('Сравниваю макеты с базой и проверяю GitHub…');$('links').hidden=true}
   parent.postMessage({pluginMessage:{type,ref:ref(),...extra}},'*')
 }
-$('connect').onclick=()=>{call('connect',{key:$('key').value.trim()});$('key').value=''};
+$('connect').onclick=()=>{
+  if(waiting)return;
+  const key=$('key').value.trim();
+  if(!/^[a-f0-9]{36}$/i.test(key))return note('Вставь только код связи с Mac из Терминала. В нём 36 символов.',true);
+  $('key').value='';
+  note('Подключаюсь к Studio на Mac…');
+  call('connect',{key:key.toLowerCase()});
+};
+$('key').onkeydown=event=>{
+  if(event.key==='Enter'&&!event.isComposing){
+    event.preventDefault();
+    if(!event.repeat)$('connect').click();
+  }
+};
 $('view').onchange=list;$('item').onchange=refresh;
 $('push').onclick=()=>call(data.active?'push':'baseline');
 $('bind').onclick=()=>call('bind');$('jump').onclick=()=>call('jump');
@@ -68,8 +81,8 @@ window.onmessage=event=>{
   const msg=event.data.pluginMessage;if(!msg)return;const d=msg.data;
   if(msg.type==='idle')return lock(false);
   if(msg.type==='note')return note(d);
-  if(msg.type==='error'){if(!data)$('pair').hidden=false;return note(d,true)}
-  if(msg.type==='pair'){$('pair').hidden=false;return note('Код нужен только для первого подключения.')}
+  if(msg.type==='error'){if(!data)$('pair').hidden=false;return note(d||'Не удалось выполнить команду. Повтори попытку.',true)}
+  if(msg.type==='pair'){$('pair').hidden=false;return note(d||'Введи код связи с Mac.')}
   if(msg.type==='ready'){
     data=d;$('pair').hidden=true;$('work').hidden=$('details').hidden=false;
     $('info').textContent=d.active?'В GitHub попадут правки связанных слоёв. Текст и фото общие для всех размеров. Ветка публичная.':'Перед первой правкой проверь связи. Текущее состояние станет отправной точкой. В GitHub пока ничего не уйдёт.';
