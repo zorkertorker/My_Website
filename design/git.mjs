@@ -28,15 +28,29 @@ export function openProject(root,{testRemote=false}={}) {
   const head=()=>git('rev-parse','HEAD');
   const read=()=>fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):null;
   const remoteGit=(...args)=>git('-c','credential.helper=','-c','credential.helper=!gh auth git-credential',...args);
+  // Next dev generates untracked agent instructions on first start. Never stage them.
+  const dirty=()=>git('status','--porcelain','--untracked-files=all').split('\n')
+    .some(line=>line && !/^\?\? apps\/web\/(AGENTS|CLAUDE)\.md$/.test(line));
   const synced=()=>{
     check(git('branch','--show-current')===branch,'Открой ветку '+branch);
-    check(!git('status','--porcelain'),'В клоне есть ручные изменения. Сохрани их отдельно.');
+    check(!dirty(),'В клоне есть ручные изменения. Сохрани их отдельно.');
     const refs=remoteGit('ls-remote','--heads','origin','refs/heads/'+branch,'refs/heads/main');
     const sha=name=>refs.split('\n').find(l=>l.endsWith('refs/heads/'+name))?.split(/\s/)[0];
     check(sha(branch)===head(),'Ветка изменилась или недоступна. Сверь GitHub и локальную копию.');
-    check(sha('main') && sha('main')!==head(),'Проверь состояние main');
+    check(sha('main'),'Проверь состояние main');
     return sha('main');
   };
+  function nextParent(main,previous){
+    if(main===head())return head();
+    if(previous===main)return git('merge-base',main,head())===head()?main:head();
+    remoteGit('fetch','--no-tags','origin','refs/heads/main');
+    check(git('rev-parse','FETCH_HEAD')===main,'main изменилась во время проверки.');
+    if(!previous && git('merge-base',main,head())===main)return head();
+    // A normal merge may advance main to a new commit with identical contents.
+    check(git('rev-parse',main+'^{tree}')===git('rev-parse','HEAD^{tree}') &&
+      git('merge-base',main,head())===head(),'main обновилась. Сверь изменения с веткой Studio.');
+    return main;
+  }
   function status(){
     const state=read();
     return {base:state?.base||null, moves:state?.moves||[],sha:head()};
@@ -45,6 +59,7 @@ export function openProject(root,{testRemote=false}={}) {
     validate(snapshot);
     check(!read()&&head()===expected,'База уже сохранена или HEAD изменён');
     const main=synced();
+    nextParent(main,null);
     check(fs.readFileSync(path.join(root,valuesFile),'utf8')==='{}\n'&&fs.readFileSync(path.join(root,cssFile),'utf8')===emptyCSS,'Есть существующие изменения. Используй исходный клон и его базу.');
     save({main,sha:head(),base:snapshot,last:snapshot,images:{},moves:[]});
     return status();
@@ -70,9 +85,9 @@ export function openProject(root,{testRemote=false}={}) {
     });
     const edits=Object.keys(snapshot).filter(ref=>JSON.stringify(state.last[ref])!==JSON.stringify(snapshot[ref]) ||
       state.moves.includes(ref)!==moves.includes(ref));
-    check(synced()===state.main,'main обновилась. Сверь ветку и создай новую базу для следующего цикла.');
+    const main=synced(), parent=nextParent(main,state.main);
     if(!changed.length)return {sha:state.sha,files:[],edits:[],branch};
-    const before=state.sha;
+    const before=state.sha,point='T'+Date.now();
     // Build an isolated Git tree. A refused push leaves the working directory and index intact.
     const index=path.join(folder,'index-'+process.pid);
     const indexed=(...args)=>cmd('git',args,{env:{...process.env,GIT_INDEX_FILE:index}});
@@ -84,14 +99,14 @@ export function openProject(root,{testRemote=false}={}) {
         indexed('update-index','--add','--cacheinfo','100644',blob,p);
       }
       const tree=indexed('write-tree');
-      next=git('commit-tree',tree,'-p',before,'-m','Figma: '+edits.length+' edits · '+edits.slice(0,4).join(', '));
+      next=git('commit-tree',tree,'-p',parent,'-m',point+'-01 Figma: '+edits.length+' edits · '+edits.slice(0,4).join(', '));
     }finally{fs.rmSync(index,{force:true})}
-    check(head()===before&&!git('status','--porcelain'),'Изменения во время отправки. Повтори проверку.');
-    const point='T'+Date.now();
+    check(head()===before&&!dirty(),'Изменения во время отправки. Повтори проверку.');
     git('update-ref','refs/site-history/'+point+'-START',before);
     for(const item of Object.values(state.images))delete item.bytes;
-    const updated={...state,sha:next,last:snapshot,moves};
+    const updated={...state,main,sha:next,last:snapshot,moves};
     fs.writeFileSync(file+'.pending',JSON.stringify(updated),{mode:0o600});
+    check(synced()===main,'Ветка изменилась при проверке.');
     remoteGit('push','origin',next+':refs/heads/'+branch);
     check(head()===before&&git('branch','--show-current')===branch,'Push выполнен. Проверь локальную ветку.');
     git('merge','--ff-only',next);

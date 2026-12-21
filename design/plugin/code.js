@@ -12,7 +12,7 @@ async function request(action,body={}){
     r=await fetch('http://127.0.0.1:47831/studio',{method:'POST',
       headers:{'Content-Type':'application/json','X-Studio-Key':key},
       body:JSON.stringify(Object.assign({action},body))});
-  }catch{fail('Нет связи с Mac. Запусти Studio и проверь локальное подключение.')}
+  }catch(err){fail('Нет связи с Mac. Запусти Studio и проверь локальное подключение.')}
   const data=await r.json();
   if(!r.ok)fail(data.error||'Ошибка соединения');
   return data;

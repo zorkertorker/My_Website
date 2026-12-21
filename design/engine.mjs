@@ -122,7 +122,10 @@ export function plan(base, now, images={}, moves=[]) {
       if(css.length){
         const selector='[data-scroll-container] [data-design="'+key+'"]';
         const interactive=key.startsWith('hero.nav.')||key.startsWith('hero.social.')||key.startsWith('music.tab.');
-        lines.push('  '+selector+(interactive?':not(:hover)':'')+' { '+css.join(' ')+' }');
+        const paint=declaration=>interactive && /^(color|background-color|border-color):/.test(declaration);
+        const normal=css.filter(declaration=>!paint(declaration)),rest=css.filter(paint);
+        if(normal.length)lines.push('  '+selector+' { '+normal.join(' ')+' }');
+        if(rest.length)lines.push('  '+selector+':not(:hover) { '+rest.join(' ')+' }');
       }
     }
     if(lines.length)rules.push('@media '+queries[view]+' {\n'+lines.join('\n')+'\n}');

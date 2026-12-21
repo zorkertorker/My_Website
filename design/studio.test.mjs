@@ -20,9 +20,10 @@ test('No change generates the exact seed files',()=>{
 });
 test('Only selected breakpoint, keep responsive hero and hover, ignore incidental positions',()=>{
   let now=change(title,{size:80,x:42});
-  now[button]={...base[button],color:'#bbbbbbbb'};
+  now[button]={...base[button],color:'#bbbbbbbb',height:54};
   const css=plan(base,now).files.get(cssFile);
   assert.match(css,/--studio-title-scale: 1.25/);
+  assert.match(css,/music"\] \{ min-height: 54px/);
   assert.match(css,/width < 768px/);assert.match(css,/music"\]:not\(:hover\)/);
   assert.doesNotMatch(css,/margin|videos|768px <= width/);
   assert.match(plan(base,now,{},[title]).files.get(cssFile),/margin-left: 42px/);
@@ -79,6 +80,7 @@ test('Local bridge + isolated Git push. No-op, conflict, failed push, recovery, 
     });
   };
   assert.ok((await post({action:'status'},'wrong')).error);
+  fs.writeFileSync(path.join(dir,'apps/web/AGENTS.md'),'Next dev generated');
   const expected=project.status().sha;project.baseline(base,expected);
   assert.throws(()=>project.baseline(base,expected));
   const snapshot=change(title,{text:'New'});
@@ -96,6 +98,15 @@ test('Local bridge + isolated Git push. No-op, conflict, failed push, recovery, 
   fs.unlinkSync(path.join(bare,'hooks/pre-receive'));
   project.publish({snapshot:base,expected:result.sha});
   assert.equal(git('rev-parse','HEAD^{tree}'),git('rev-parse',expected+'^{tree}'));
+  const current=git('rev-parse','HEAD');
+  const merged=git('commit-tree','HEAD^{tree}','-p',original,'-p',current,'-m','Merge studio');
+  git('push','origin',merged+':main');
+  const second=project.publish({snapshot,expected:current});
+  assert.equal(git('rev-parse',second.sha+'^'),merged);
+  assert.equal(git('--git-dir='+bare,'rev-parse','main'),merged);
+  const other=git('commit-tree',original+'^{tree}','-p',merged,'-m','Other changes');
+  git('push','origin',other+':main');
+  assert.throws(()=>project.publish({snapshot:base,expected:second.sha}),/main обновилась/);
   fs.appendFileSync(path.join(dir,cssFile),'/* hand edit */');
   assert.throws(()=>project.publish({snapshot,expected:project.status().sha}),/ручные/);
 });
