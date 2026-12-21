@@ -9,7 +9,7 @@ let session,key,busy=false,bindings={},nodes={},moves=new Set();
 async function request(action,body={}){
   let r;
   try{
-    r=await fetch('http://127.0.0.1:47831/studio',{method:'POST',
+    r=await fetch('http://localhost:47831/studio',{method:'POST',
       headers:{'Content-Type':'application/json','X-Studio-Key':key},
       body:JSON.stringify(Object.assign({action},body))});
   }catch(err){fail('Нет связи с Mac. Запусти Studio и проверь локальное подключение.')}

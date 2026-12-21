@@ -10,13 +10,15 @@ import {check,map} from './engine.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const port=47831;
 const host='127.0.0.1';
+// Figma validates a hostname in the manifest. Keep the listener on loopback.
+const studioHosts=new Set(['localhost:'+port,host+':'+port]);
 const preview='http://127.0.0.1:4040';
 export function server(project,key,show) {
   let busy=false;
   return createServer(async(req,res)=>{
     const send=(code,data)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(data))};
     const origin=req.headers.origin;
-    if(req.headers.host!==host+':'+port || (origin && !['null','https://www.figma.com','https://figma.com'].includes(origin)))return send(403,{error:'Origin'});
+    if(!studioHosts.has(req.headers.host) || (origin && !['null','https://www.figma.com','https://figma.com'].includes(origin)))return send(403,{error:'Origin'});
     if(origin)res.setHeader('Access-Control-Allow-Origin',origin);
     res.setHeader('Access-Control-Allow-Headers','Content-Type, X-Studio-Key');
     res.setHeader('Access-Control-Allow-Methods','POST, OPTIONS');

@@ -53,6 +53,35 @@ test('Map, asset manifest and component paths agree',()=>{
     if(e.kind==='image')assert.ok(fs.existsSync(new URL('../apps/web/public'+assets[k],import.meta.url)));
   }
 });
+test('Figma development manifest and local bridge agree on localhost and enforce the origin and pairing code',async t=>{
+  const manifest=JSON.parse(fs.readFileSync(new URL('./plugin/manifest.json',import.meta.url),'utf8'));
+  assert.deepEqual(manifest.networkAccess.allowedDomains,['none']);
+  assert.deepEqual(manifest.networkAccess.devAllowedDomains,['http://localhost:47831']);
+  const {host}=new URL(manifest.networkAccess.devAllowedDomains[0]);
+  const app=server({status:()=>({base:null})},Buffer.from('test-only'),()=>{});
+  await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+  t.after(()=>app.close());
+  const http=await import('node:http');
+  const request=(method,headers={})=>new Promise((resolve,reject)=>{
+    const req=http.request({hostname:'127.0.0.1',port:app.address().port,path:'/studio',method,
+      headers:{Host:host,Origin:'null','Content-Type':'application/json',...headers}},res=>{
+      let raw='';res.on('data',x=>raw+=x);
+      res.on('end',()=>resolve({code:res.statusCode,headers:res.headers,body:raw}));
+    });
+    req.on('error',reject);req.end(method==='OPTIONS'?'':JSON.stringify({action:'status'}));
+  });
+  const preflight=await request('OPTIONS',{'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type,x-studio-key'});
+  assert.equal(preflight.code,204);
+  assert.equal(preflight.headers['access-control-allow-origin'],'null');
+  assert.match(preflight.headers['access-control-allow-headers'],/X-Studio-Key/i);
+  const paired={'X-Studio-Key':'test-only'};
+  const status=await request('POST',paired);
+  assert.equal(status.code,200);
+  assert.deepEqual(JSON.parse(status.body).map.frames,map.frames);
+  assert.equal((await request('POST')).code,403);
+  assert.equal((await request('POST',{...paired,Host:'other.invalid:47831'})).code,403);
+  assert.equal((await request('POST',{...paired,Origin:'https://other.invalid'})).code,403);
+});
 test('Local bridge + isolated Git push. No-op, conflict, failed push, recovery, undo',async t=>{
   const dir=fs.mkdtempSync(path.join(tmpdir(),'zt-studio-'));
   t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
@@ -74,7 +103,7 @@ test('Local bridge + isolated Git push. No-op, conflict, failed push, recovery, 
     const http=await import('node:http');
     return new Promise((resolve,reject)=>{
       const req=http.request({hostname:'127.0.0.1',port:app.address().port,path:'/studio',method:'POST',
-        headers:{Host:'127.0.0.1:47831',Origin:'null','Content-Type':'application/json','X-Studio-Key':key}},res=>{
+        headers:{Host:'localhost:47831',Origin:'null','Content-Type':'application/json','X-Studio-Key':key}},res=>{
         let s='';res.on('data',x=>s+=x);res.on('end',()=>resolve(JSON.parse(s)));
       });req.on('error',reject);req.end(JSON.stringify(input));
     });
@@ -121,7 +150,11 @@ test('Plugin reads three frames, binds once, and sends the changed title',async(
   const messages=[],calls=[];
   const figma={clientStorage:{setAsync:async()=>{}},ui:{postMessage:m=>messages.push(m)},showUI(){},
     getNodeByIdAsync:async id=>[p,...roots].find(n=>n.id===id),setCurrentPageAsync:async()=>{}};
-  const fetch=async(url,o)=>{const body=JSON.parse(o.body);calls.push(body);return {ok:true,json:async()=>({map,sha:'a'.repeat(40),base:body.snapshot})}};
+  const fetch=async(url,o)=>{
+    assert.equal(url,'http://localhost:47831/studio');
+    const body=JSON.parse(o.body);calls.push(body);
+    return {ok:true,json:async()=>({map,sha:'a'.repeat(40),base:body.snapshot})};
+  };
   vm.runInNewContext(fs.readFileSync(new URL('./plugin/code.js',import.meta.url),'utf8'),{figma,__html__:'',fetch});
   await figma.ui.onmessage({type:'connect',key:'test'});
   await figma.ui.onmessage({type:'baseline'});
